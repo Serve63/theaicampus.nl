@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistent - theaicampus.nl</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-ai-tool">
+    <main class="ai-tool" aria-labelledby="ai-tool-title">
+        <div class="ai-tool__inner">
+            <aside class="ai-tool__sidebar" aria-label="Gespreksgeschiedenis">
+                <button class="ai-tool__new-chat" type="button">Nieuw gesprek</button>
+                <nav class="ai-tool__history" aria-label="Vorige gesprekken">
+                    <button type="button" class="ai-tool__history-item">Workflow ideeën</button>
+                    <button type="button" class="ai-tool__history-item">Q4 Campagneplan</button>
+                    <button type="button" class="ai-tool__history-item">Klantenservice scripts</button>
+                    <button type="button" class="ai-tool__history-item">Lead nurture e-mails</button>
+                </nav>
+            </aside>
+
+            <section class="ai-tool__chat">
+                <header class="ai-tool__chat-header">
+                    <div class="ai-tool__header-main">
+                        <h1 id="ai-tool-title">MATHIJS.AI</h1>
+                        <label class="ai-tool__model-select">
+                            <span class="visually-hidden">Kies AI-model</span>
+                            <select id="ai-model" name="ai-model">
+                                <option value="chatgpt-5" selected>ChatGPT 5</option>
+                                <option value="gemini">Gemini</option>
+                            </select>
+                        </label>
+                    </div>
+                    <p>Stel je vraag of plak je prompt. De assistent reageert direct met een duidelijk antwoord.</p>
+                </header>
+
+                <div class="ai-tool__messages" id="aiMessages" role="log" aria-live="polite">
+                    <div class="ai-tool__message ai-tool__message--assistant">
+                        <div class="ai-tool__avatar" aria-hidden="true">AI</div>
+                        <div class="ai-tool__bubble">
+                            <p>Welkom! Waarmee kan ik je business vandaag verder helpen? Ik kan workflows uitwerken, prompts aanscherpen of campagnes plannen.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="ai-tool__composer" id="aiToolForm" novalidate>
+                    <label for="ai-input" class="visually-hidden">Je bericht</label>
+                    <div class="ai-tool__input-wrapper">
+                        <textarea id="ai-input" name="message" rows="1" placeholder="Beschrijf je vraag of project..." required></textarea>
+                        <div class="ai-tool__composer-actions">
+                            <button type="button" class="ai-tool__action-button" aria-label="Voeg een bestand toe">📎</button>
+                            <button type="button" class="ai-tool__action-button" aria-label="Voeg een prompt toe">✨</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="ai-tool__send" aria-label="Verstuur bericht">➤</button>
+                </form>
+                <p class="ai-tool__disclaimer">Antwoorden zijn indicatief. Controleer data, cijfers en juridische teksten voordat je ze toepast.</p>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            var form = document.getElementById('aiToolForm');
+            var input = document.getElementById('ai-input');
+            var messages = document.getElementById('aiMessages');
+
+            if (!form || !input || !messages) {
+                return;
+            }
+
+            function appendMessage(content, type) {
+                var wrapper = document.createElement('div');
+                wrapper.className = 'ai-tool__message ai-tool__message--' + type;
+
+                var avatar = document.createElement('div');
+                avatar.className = 'ai-tool__avatar';
+                avatar.setAttribute('aria-hidden', 'true');
+                avatar.textContent = type === 'user' ? 'JIJ' : 'AI';
+
+                var bubble = document.createElement('div');
+                bubble.className = 'ai-tool__bubble';
+                bubble.innerHTML = '<p>' + content + '</p>';
+
+                wrapper.appendChild(avatar);
+                wrapper.appendChild(bubble);
+                messages.appendChild(wrapper);
+                messages.scrollTop = messages.scrollHeight;
+            }
+
+            function simulateReply(promptText) {
+                appendMessage('Ik werk mijn antwoord uit...', 'assistant');
+
+                setTimeout(function () {
+                    var lastMessage = messages.lastElementChild;
+                    if (!lastMessage || !lastMessage.querySelector('.ai-tool__bubble')) {
+                        return;
+                    }
+                    lastMessage.querySelector('.ai-tool__bubble').innerHTML = '<p>Hier is een eerste aanpak voor je vraag:</p><ul><li>Stap 1: Beschrijf kort je gewenste resultaat.</li><li>Stap 2: Benoem de context (team, doelgroep, tools).</li><li>Stap 3: Vraag om een concreet plan, script of template.</li></ul><p>Laat me weten welke details je mist, dan verfijn ik het.</p>';
+                    messages.scrollTop = messages.scrollHeight;
+                }, 1000);
+            }
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                var value = input.value.trim();
+                if (!value) {
+                    return;
+                }
+
+                appendMessage(value, 'user');
+                input.value = '';
+                input.focus();
+                simulateReply(value);
+            });
+        })();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-header__brand">theaicampus.nl</a>
+            <div class="site-header__actions">
+                <a href="ai-tool.html" class="site-header__link">AI Tool</a>
+                <a href="prompts.html" class="site-header__link">Prompts</a>
+                <a href="login.html" class="site-header__cta">Inloggen</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero__overlay" aria-hidden="true"></div>
+
+        <svg class="hero__wave hero__wave--one" viewBox="0 0 1440 320" aria-hidden="true">
+            <path d="M0,160L48,181.3C96,203,192,245,288,234.7C384,224,480,160,576,138.7C672,117,768,139,864,154.7C960,171,1056,181,1152,160C1248,139,1344,85,1392,58.7L1440,32L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z" fill="#707370" fill-opacity="0.45"></path>
+        </svg>
+
+        <svg class="hero__wave hero__wave--two" viewBox="0 0 1440 320" aria-hidden="true">
+            <path d="M0,224L80,224C160,224,320,224,480,197.3C640,171,800,117,960,122.7C1120,128,1280,192,1360,224L1440,256L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z" fill="#595E60" fill-opacity="0.55"></path>
+        </svg>
+
+        <svg class="hero__wave hero__wave--three" viewBox="0 0 1440 320" aria-hidden="true">
+            <path d="M0,256L60,218.7C120,181,240,107,360,69.3C480,32,600,32,720,64C840,96,960,160,1080,181.3C1200,203,1320,181,1380,170.7L1440,160L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z" fill="#595E60" fill-opacity="0.42"></path>
+        </svg>
+
+        <div class="hero__inner">
+            <div class="hero__content">
+                <a class="hero__trustpilot" href="https://www.trustpilot.com/review/theaicampus.nl" target="_blank" rel="noopener noreferrer" aria-label="Bekijk onze Trustpilot reviews">
+                    <span class="hero__trustpilot-logo" aria-hidden="true">
+                        <svg class="hero__trustpilot-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z" fill="#00B67A"/>
+                        </svg>
+                        <span class="hero__trustpilot-brand">Trustpilot</span>
+                    </span>
+                    <div class="hero__trustpilot-rating">
+                        <div class="hero__stars" aria-hidden="true">
+                            <svg class="hero__star" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                            <svg class="hero__star" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                            <svg class="hero__star" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                            <svg class="hero__star" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                            <svg class="hero__star" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                        </div>
+                        <span class="hero__trustpilot-text">Trustscore 4.9 / 5.0 • 120+ reviews</span>
+                    </div>
+                </a>
+                <h1 class="hero__title"><span class="hero__title-accent">Boost</span> je <span class="hero__title-accent">Business</span> met de kracht van Artificial Intelligence!</h1>
+                <p class="hero__subtitle">Wij bouwen lean AI-workflows die leads nurturen, klanten verrassen en jouw team creatieve focus geven.</p>
+                <a href="#" class="hero__cta">Bekijk Programma</a>
+            </div>
+            <div class="hero__media">
+                <div class="hero__video" role="img" aria-label="Video placeholder"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="logo-marquee" aria-label="Bedrijven waar we mee samenwerken">
+        <div class="logo-marquee__mask">
+            <div class="logo-marquee__track">
+                <span class="logo-marquee__item">Gemini</span>
+                <span class="logo-marquee__item">OpenAI</span>
+                <span class="logo-marquee__item">LLaMA</span>
+                <span class="logo-marquee__item">Grok</span>
+                <span class="logo-marquee__item">Azure AI</span>
+                <span class="logo-marquee__item">Vertex AI</span>
+                <span class="logo-marquee__item">Anthropic</span>
+                <span class="logo-marquee__item">Cohere</span>
+                <span class="logo-marquee__item">LangChain</span>
+                <span class="logo-marquee__item">ElevenLabs</span>
+                <span class="logo-marquee__item">Gemini</span>
+                <span class="logo-marquee__item">OpenAI</span>
+                <span class="logo-marquee__item">LLaMA</span>
+                <span class="logo-marquee__item">Grok</span>
+                <span class="logo-marquee__item">Azure AI</span>
+                <span class="logo-marquee__item">Vertex AI</span>
+                <span class="logo-marquee__item">Anthropic</span>
+                <span class="logo-marquee__item">Cohere</span>
+                <span class="logo-marquee__item">LangChain</span>
+                <span class="logo-marquee__item">ElevenLabs</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+            <path d="M0,60C120,78 240,110 360,108C480,106 600,70 720,58C840,46 960,58 1080,70C1200,82 1320,94 1440,80V0H0Z" fill="#595E60" fill-opacity="0.85"></path>
+            <path d="M0,110C120,128 240,152 360,152C480,152 600,128 720,118C840,108 960,112 1080,130C1200,148 1320,182 1440,190V40L0,40Z" fill="#707370" fill-opacity="0.55"></path>
+            <path d="M0,170C120,184 240,200 360,202C480,204 600,194 720,188C840,182 960,180 1080,188C1200,196 1320,214 1440,220V120L0,120Z" fill="#B0B7C0" fill-opacity="0.35"></path>
+        </svg>
+    </div>
+
+    <section class="next-section">
+        <div class="next-section__inner">
+            <h2>Gebruik AI als wapen voor je business,<br>niet als hype.</h2>
+            <p>We vertalen hype naar heldere workflows, dashboards en automations die jouw team vandaag al kan inzetten.</p>
+            <div class="capability-grid">
+                <article class="capability-card">
+                    <h3>Klantenservice</h3>
+                    <p>Laat AI gesprekken triëren, antwoorden samenstellen en sentiment monitoren zodat je team zich richt op complexe cases.</p>
+                </article>
+                <article class="capability-card">
+                    <h3>Contentcreatie</h3>
+                    <p>Bouw redacties die campagnes voorbereiden, copy testen en assets personaliseren voor elk kanaal.</p>
+                </article>
+                <article class="capability-card">
+                    <h3>Data-analyse</h3>
+                    <p>Combineer dashboards met AI-analyses die afwijkingen spotten, kansen signaleren en direct voorstellen doen.</p>
+                </article>
+                <article class="capability-card">
+                    <h3>Operations</h3>
+                    <p>Automatiseer intake, routing en backoffice taken zodat processen strakker, sneller en foutlozer draaien.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="team" id="team">
+        <div class="team__inner">
+            <div class="team__intro">
+                <span class="team__badge">Ontmoet ons</span>
+                <h2>We bouwen samen met jou aan de AI-infrastructuur van je business.</h2>
+                <p>Martijn en Servé combineren strategie, data en implementatie. Geen praatjes, wel systemen die vanaf dag één rendement leveren.</p>
+            </div>
+            <div class="team__grid">
+                <article class="team-card">
+                    <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=700&q=60" alt="Portret van Martijn van de Ven" class="team-card__photo">
+                    <div class="team-card__content">
+                        <h3>Martijn van de Ven</h3>
+                        <p>AI-strateeg en business architect. Zet hype om in workflows, dashboards en growth engines die je team direct gebruikt.</p>
+                    </div>
+                </article>
+                <article class="team-card">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=60" alt="Portret van Servé Creusen" class="team-card__photo">
+                    <div class="team-card__content">
+                        <h3>Servé Creusen</h3>
+                        <p>Tech-architect met een voorliefde voor robuuste automatisering. Zorgt dat AI in jouw stack betrouwbaar en schaalbaar draait.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

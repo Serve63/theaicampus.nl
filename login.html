@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inloggen - theaicampus.nl</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-login">
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-header__brand">theaicampus.nl</a>
+            <div class="site-header__actions">
+                <a href="login.html" class="site-header__cta" aria-current="page">Inloggen</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="login" aria-labelledby="login-title">
+        <div class="login__background" aria-hidden="true"></div>
+        <div class="login__inner">
+            <section class="login__intro">
+                <span class="login__badge">Partnerportaal</span>
+                <h1 id="login-title">Welkom terug bij het AI partnerportaal</h1>
+                <p>Log in om je projecten, playbooks en trainingsmateriaal te beheren. We houden je sessie veilig versleuteld zodat je met een gerust hart kunt werken.</p>
+                <ul class="login__benefits">
+                    <li>Direct inzicht in je actieve workflows</li>
+                    <li>Nieuwe playbooks en updates als eerste beschikbaar</li>
+                    <li>Ondersteuning van ons team wanneer je het nodig hebt</li>
+                </ul>
+            </section>
+
+            <section class="login-card" aria-label="Inlogformulier">
+                <form class="login-form" id="login-form" novalidate>
+                    <div class="login-form__field">
+                        <label for="email">E-mailadres</label>
+                        <input type="email" id="email" name="email" placeholder="naam@bedrijf.nl" autocomplete="email">
+                    </div>
+                    <div class="login-form__field">
+                        <label for="password">Wachtwoord</label>
+                        <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password">
+                    </div>
+                    <div class="login-form__actions">
+                        <a class="login-form__link" href="#">Wachtwoord vergeten?</a>
+                    </div>
+                    <button type="submit" class="login-form__submit">Inloggen</button>
+                </form>
+                <p class="login-form__message" id="login-message" role="status" aria-live="polite" hidden>
+                    Je bent nu ingelogd. We openen direct de AI Workflow Accelerator voor je.
+                </p>
+                <p class="login-card__footer">Nog geen toegang? <a href="#">Plan een kennismaking</a> om partner te worden.</p>
+            </section>
+        </div>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var form = document.getElementById('login-form');
+            var message = document.getElementById('login-message');
+            if (!form || !message) {
+                return;
+            }
+
+            var submitButton = form.querySelector('.login-form__submit');
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                if (submitButton) {
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Bezig met inloggen...';
+                }
+                message.hidden = false;
+
+                setTimeout(function () {
+                    window.location.href = 'cursus-ai-workflow.html';
+                }, 1200);
+            });
+        });
+    </script>
+</body>
+</html>
